@@ -26,6 +26,7 @@
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preload" href="/assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/assets/css/fonts.css" />
     <link rel="stylesheet" href="/assets/css/tokens.css" />
@@ -34,49 +35,66 @@
     <script src="/assets/js/demo.js" defer></script>
   </head>
   <body>
-    <a class="skip-link ks-label-lg" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="wrap site-header__inner">
+      <div class="sheet site-header__inner">
         <a class="brand" href="/" aria-label="Keysor home">
-          <svg class="brand__mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5" />
-            <path d="M7.25 6.25L13.75 10.5L10.35 11.45L9.15 14.75L7.25 6.25Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+          <svg class="brand__mark" width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.6" />
+            <path d="M7.25 6.25L13.75 10.5L10.35 11.45L9.15 14.75L7.25 6.25Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" />
           </svg>
           <span class="brand__name">Keysor</span>
+          <span class="brand__note">browser recorder</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
-          <a href="#how">How it works</a>
-          <a href="#video">Video</a>
-          <a href="#guide">Guide</a>
-          <a href="#privacy">Privacy</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#faq">FAQ</a>
+          <a href="#how"><span class="site-nav__num" aria-hidden="true">01</span>How it works</a>
+          <a href="#video"><span class="site-nav__num" aria-hidden="true">02</span>Video</a>
+          <a href="#guide"><span class="site-nav__num" aria-hidden="true">03</span>Guide</a>
+          <a href="#privacy"><span class="site-nav__num" aria-hidden="true">04</span>Privacy</a>
+          <a href="#pricing"><span class="site-nav__num" aria-hidden="true">05</span>Pricing</a>
         </nav>
-        <a class="btn btn--primary" href="#get">Get Keysor</a>
+        <a class="cta cta--ink site-header__cta" href="#get"><span class="cta__label">Get Keysor</span><span class="cta__arrow" aria-hidden="true">↗</span></a>
       </div>
     </header>
 
     <main id="main">
       <!-- Hero -->
       <section class="hero" aria-labelledby="hero-title">
-        <div class="wrap hero__text">
-          <p class="hero__kicker">A browser extension for Chrome, Edge and Brave</p>
-          <h1 id="hero-title" class="hero__title">Record once. <br />Get the video and the guide.</h1>
-          <p class="hero__lede">
-            Keysor records a browser tab or your screen along with what you clicked and typed. From
-            that one recording it builds an auto-zoom video and a numbered step-by-step guide with
-            screenshots. Everything stays on your computer.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="#get">Get Keysor free</a>
-            <a class="btn btn--secondary btn--lg" href="#how">See how it works</a>
+        <div class="sheet hero__meta">
+          <span class="rule-line" aria-hidden="true"></span>
+          <p>Browser recorder</p>
+          <p class="hide-sm">Chrome, Edge and Brave</p>
+          <p class="hide-sm">Runs on your computer</p>
+          <p class="hero__meta-end">Recordings uploaded: <span class="signal">0</span></p>
+        </div>
+
+        <h1 id="hero-title" class="sr-only">Record once. Get the video and the guide.</h1>
+        <div class="hero__title" aria-hidden="true">
+          <span class="display hero__line">Record once.</span>
+          <span class="display hero__line hero__line--right">Get the video</span>
+          <span class="display hero__line hero__line--indent">and <span class="signal">the guide.</span></span>
+          <p class="accent hero__aside">(no account.<br />no upload.)</p>
+        </div>
+
+        <div class="sheet hero__intro">
+          <p class="accent hero__lede">One recording becomes an auto-zoom video and a numbered, step-by-step guide.</p>
+          <div class="hero__body">
+            <p>
+              Keysor records a browser tab or your screen along with what you clicked and typed, then
+              builds both from that one take, with screenshots. Everything stays on your computer.
+            </p>
+            <div class="hero__actions">
+              <a class="cta cta--signal" href="#get"><span class="cta__label">Get Keysor free</span><span class="cta__arrow" aria-hidden="true">↗</span></a>
+              <a class="text-link" href="#how">See how it works <span aria-hidden="true">↓</span></a>
+            </div>
+            <p class="muted small">No account and no uploads. The free tier records without limits.</p>
           </div>
-          <p class="hero__meta">No account and no uploads. The free tier records without limits.</p>
         </div>
 
         <!-- Interactive product preview -->
-        <div class="wrap">
+        <figure class="sheet hero__figure">
+          <div class="hero__demo">
           <div class="demo" data-view="split" data-step="2" data-zoom="on" data-blur="on">
             <p class="sr-only">
               Interactive preview of the Keysor editor. The video on the left zooms to each action;
@@ -259,103 +277,124 @@
               </div>
             </div>
           </div>
-        </div>
+          </div>
+          <figcaption class="fig-caption">
+            <span>Fig. 1 — The editor: the video on the left, the guide it wrote on the right.</span>
+            <span class="hide-sm">Select a step to move the playhead.</span>
+          </figcaption>
+        </figure>
       </section>
+
+      <!-- Ticker -->
+      <div class="band" aria-hidden="true">
+        <div class="band__track">
+          <ul class="band__list">
+            <li>Auto-zoom</li><li class="alt">Smooth cursor</li><li>Step-by-step guide</li><li class="alt">Markdown</li><li>MP4 and GIF</li><li class="alt">Blur boxes</li>
+          </ul>
+          <ul class="band__list">
+            <li>Auto-zoom</li><li class="alt">Smooth cursor</li><li>Step-by-step guide</li><li class="alt">Markdown</li><li>MP4 and GIF</li><li class="alt">Blur boxes</li>
+          </ul>
+        </div>
+      </div>
 
       <!-- How it works -->
       <section id="how" class="section" aria-labelledby="how-title">
-        <div class="wrap">
-          <header class="section__head">
-            <p class="section__kicker">How it works</p>
-            <h2 id="how-title" class="section__title">One recording, two outputs</h2>
-            <p class="section__lede">
-              Keysor captures the video and a compact log of your actions. The zoom, the cursor, the
-              steps and the screenshots are all derived from that log afterwards, so you can change
-              any of them without recording again.
+        <div class="sheet section__intro">
+          <p class="marker"><span class="marker__num">§ 01</span> How it works</p>
+          <h2 id="how-title" class="display section__title">One recording.<br /><span class="indent">Two outputs.</span></h2>
+          <p class="accent section__lede">
+            Keysor captures the video and a compact log of your actions. The zoom, the cursor, the steps
+            and the screenshots are all derived from that log afterwards, so you can change any of them
+            without recording again.
+          </p>
+        </div>
+        <ol class="rows">
+          <li class="sheet row">
+            <span class="row__num">01</span>
+            <h3 class="display-tight row__title">Record</h3>
+            <p class="row__text">
+              Pick a tab or your whole screen and press record. Do the task the way you normally would.
+              Keysor logs each click, typing burst, scroll and page change with a label of the element
+              you used.
             </p>
+            <span class="row__tag">Tab or whole screen</span>
+          </li>
+          <li class="sheet row">
+            <span class="row__num">02</span>
+            <h3 class="display-tight row__title">Review</h3>
+            <p class="row__text">
+              The editor opens with the video zoomed to each action and the guide already written:
+              “Click <b>Create API key</b> in <b>Settings</b>.” Trim, re-zoom, reword or reorder steps.
+            </p>
+            <span class="row__tag">Every edit can be undone</span>
+          </li>
+          <li class="sheet row">
+            <span class="row__num">03</span>
+            <h3 class="display-tight row__title">Export</h3>
+            <p class="row__text">
+              Save the video as MP4 or GIF and copy the guide as Markdown with its screenshots. Both are
+              rendered on your computer.
+            </p>
+            <span class="row__tag">Nothing is uploaded</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Video -->
+      <section id="video" class="section section--putty" aria-labelledby="video-title">
+        <div class="sheet">
+          <header class="side-head">
+            <p class="marker"><span class="marker__num">§ 02</span> The video</p>
+            <h2 id="video-title" class="display-tight side-head__title">Auto&#8209;zoom that follows you.</h2>
+            <p class="accent side-head__lede">The camera moves to each click and each field you type in, then eases back out.</p>
+            <p class="muted">No keyframes to set by hand.</p>
           </header>
-          <ol class="howto">
-            <li class="howto__item">
-              <span class="howto__num" aria-hidden="true">01</span>
-              <h3 class="lp-h3">Record</h3>
-              <p class="muted">
-                Pick a tab or your whole screen and press record. Do the task the way you normally
-                would. Keysor logs each click, typing burst, scroll and page change with a label of
-                the element you used.
-              </p>
+          <ol class="specs">
+            <li>
+              <span class="specs__num">01</span>
+              <h3 class="display-tight specs__title">Zoom on clicks and typing</h3>
+              <p>Nearby actions are grouped into one smooth move, so the camera doesn't jitter between them.</p>
             </li>
-            <li class="howto__item">
-              <span class="howto__num" aria-hidden="true">02</span>
-              <h3 class="lp-h3">Review</h3>
-              <p class="muted">
-                The editor opens with the video zoomed to each action and the guide already written:
-                “Click <b>Create API key</b> in <b>Settings</b>.” Trim, re-zoom, reword or reorder
-                steps. Every edit can be undone.
-              </p>
+            <li>
+              <span class="specs__num">02</span>
+              <h3 class="display-tight specs__title">A clean cursor</h3>
+              <p>The cursor path is smoothed and each click gets a ripple. Your real cursor's shakes stay out of the video.</p>
             </li>
-            <li class="howto__item">
-              <span class="howto__num" aria-hidden="true">03</span>
-              <h3 class="lp-h3">Export</h3>
-              <p class="muted">
-                Save the video as MP4 or GIF and copy the guide as Markdown with its screenshots.
-                Both are rendered on your computer. Nothing is uploaded.
-              </p>
+            <li>
+              <span class="specs__num">03</span>
+              <h3 class="display-tight specs__title">Timeline editing</h3>
+              <p>Trim, split, delete and speed up clips. Add, move, resize or pin zooms. Draw blur boxes over anything.</p>
+            </li>
+            <li>
+              <span class="specs__num">04</span>
+              <h3 class="display-tight specs__title">Backgrounds and framing</h3>
+              <p>Background presets or your own image, 10 aspect presets, padding, corners and crop.</p>
+            </li>
+            <li>
+              <span class="specs__num">05</span>
+              <h3 class="display-tight specs__title">Preview equals export</h3>
+              <p>The preview and the export use the same renderer, so what you see in the editor is what you get in the file.</p>
+            </li>
+            <li>
+              <span class="specs__num">06</span>
+              <h3 class="display-tight specs__title">MP4 and GIF</h3>
+              <p>720p and 1080p MP4, and GIF, encoded locally with your browser's video encoder.</p>
             </li>
           </ol>
         </div>
       </section>
 
-      <!-- Video -->
-      <section id="video" class="section section--paper" aria-labelledby="video-title">
-        <div class="wrap feature">
-          <header class="section__head">
-            <p class="section__kicker">The video</p>
-            <h2 id="video-title" class="section__title">Auto-zoom that follows what you do</h2>
-            <p class="section__lede">
-              The camera moves to each click and each field you type in, then eases back out. No
-              keyframes to set by hand.
-            </p>
-          </header>
-          <ul class="specs">
-            <li>
-              <h3 class="lp-h4">Zoom on clicks and typing</h3>
-              <p class="muted">Nearby actions are grouped into one smooth move, so the camera doesn't jitter between them.</p>
-            </li>
-            <li>
-              <h3 class="lp-h4">A clean cursor</h3>
-              <p class="muted">The cursor path is smoothed and each click gets a ripple. Your real cursor's shakes stay out of the video.</p>
-            </li>
-            <li>
-              <h3 class="lp-h4">Timeline editing</h3>
-              <p class="muted">Trim, split, delete and speed up clips. Add, move, resize or pin zooms. Draw blur boxes over anything.</p>
-            </li>
-            <li>
-              <h3 class="lp-h4">Backgrounds and framing</h3>
-              <p class="muted">Background presets or your own image, 10 aspect presets, padding, corners and crop.</p>
-            </li>
-            <li>
-              <h3 class="lp-h4">Preview equals export</h3>
-              <p class="muted">The preview and the export use the same renderer, so what you see in the editor is what you get in the file.</p>
-            </li>
-            <li>
-              <h3 class="lp-h4">MP4 and GIF</h3>
-              <p class="muted">720p and 1080p MP4, and GIF, encoded locally with your browser's video encoder.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <!-- Guide -->
       <section id="guide" class="section" aria-labelledby="guide-title">
-        <div class="wrap split">
-          <header class="section__head">
-            <p class="section__kicker">The guide</p>
-            <h2 id="guide-title" class="section__title">Steps written from the actual page</h2>
-            <p class="section__lede">
-              Keysor reads each element's accessible name, the same label a screen reader uses, so
-              steps say “Click <b>Save changes</b>”, not “Click div”. Each step gets a cropped
-              screenshot with the action highlighted.
+        <div class="sheet split">
+          <header class="split__text">
+            <p class="marker"><span class="marker__num">§ 03</span> The guide</p>
+            <h2 id="guide-title" class="display-tight side-head__title">Steps written from the page.</h2>
+            <p class="accent side-head__lede">
+              Keysor reads each element's accessible name, the label a screen reader uses, so steps say
+              “Click Save changes”, not “Click div”.
             </p>
+            <p class="muted">Each step gets a cropped screenshot with the action highlighted.</p>
             <ul class="checks">
               <li>Edit titles and descriptions, hide, delete or reorder steps</li>
               <li>Re-crop screenshots and toggle highlights and blur per step</li>
@@ -363,12 +402,13 @@
               <li>Copy or download as Markdown with images</li>
             </ul>
           </header>
-          <figure class="sheet" aria-label="Example of a generated guide in Markdown">
-            <figcaption class="sheet__bar">
-              <span class="ks-mono-sm muted">create-an-api-key.md</span>
-              <span class="pill ks-mono-sm">Markdown</span>
-            </figcaption>
-            <pre class="sheet__code"><code><span class="md-h"># Create an API key</span>
+          <figure class="split__figure">
+            <div class="sheet-panel">
+              <div class="sheet-panel__bar">
+                <span>create-an-api-key.md</span>
+                <span class="sheet-panel__tag"><i aria-hidden="true"></i>Markdown</span>
+              </div>
+              <pre class="sheet-panel__code"><code><span class="md-h"># Create an API key</span>
 
 <span class="md-n">1.</span> Click **Settings** in the **Workspace** sidebar.
    <span class="md-i">![Step 1](images/step-01.png)</span>
@@ -381,87 +421,118 @@
 
 <span class="md-n">4.</span> Copy the secret key.
    <span class="md-i">![Step 4](images/step-04.png)</span></code></pre>
+            </div>
+            <figcaption class="fig-caption"><span>Fig. 2 — The guide from Fig. 1, exported as Markdown.</span></figcaption>
           </figure>
         </div>
       </section>
 
       <!-- Privacy -->
       <section id="privacy" class="section section--ink" aria-labelledby="privacy-title">
-        <div class="wrap">
-          <header class="section__head">
-            <p class="section__kicker">Local-first</p>
-            <h2 id="privacy-title" class="section__title">Your recordings never leave your computer</h2>
-            <p class="section__lede">
-              Recording, editing and export all run in your browser. Keysor has no cloud storage and
-              no accounts. The only request it makes is a license check if you buy Pro.
-            </p>
-          </header>
-          <ul class="specs specs--wide">
-            <li>
-              <h3 class="lp-h4">Passwords are never read</h3>
-              <p>Password, card, one-time-code and secret fields are detected. Keysor never reads their value and blurs them in the video and screenshots.</p>
-            </li>
-            <li>
-              <h3 class="lp-h4">Typed text is redacted on the page</h3>
-              <p>Emails, phone numbers, card numbers and tokens are replaced with placeholders like <code>[email]</code> before they're even saved. You can turn typed-text capture off.</p>
-            </li>
-            <li>
-              <h3 class="lp-h4">Clean URLs</h3>
-              <p>Page addresses are stored without query strings and fragments, which often carry tokens.</p>
-            </li>
-            <li>
-              <h3 class="lp-h4">No analytics</h3>
-              <p>No telemetry or tracking libraries in the extension or on this site. Diagnostics stay on your computer.</p>
-            </li>
-          </ul>
-          <p class="note">
-            Automatic blur covers the fields Keysor can detect; it can't know every secret on your
-            screen. Add a blur box in the editor for anything else, and review the steps before you share
-            them.
+        <div class="sheet section__intro">
+          <p class="marker"><span class="marker__num">§ 04</span> Local-first</p>
+          <h2 id="privacy-title" class="display section__title">Your recordings<br /><span class="indent signal">never leave.</span></h2>
+          <p class="accent section__lede">
+            Recording, editing and export all run in your browser. Keysor has no cloud storage and no
+            accounts. The only request it makes is a license check if you buy Pro.
+          </p>
+        </div>
+        <ul class="sheet pillars">
+          <li>
+            <h3 class="display-tight pillars__title">Passwords never read</h3>
+            <p>Password, card, one-time-code and secret fields are detected. Keysor never reads their value and blurs them in the video and screenshots.</p>
+          </li>
+          <li>
+            <h3 class="display-tight pillars__title">Typed text redacted</h3>
+            <p>Emails, phone numbers, card numbers and tokens are replaced with placeholders like <code>[email]</code> before they're even saved. You can turn typed-text capture off.</p>
+          </li>
+          <li>
+            <h3 class="display-tight pillars__title">Clean URLs</h3>
+            <p>Page addresses are stored without query strings and fragments, which often carry tokens.</p>
+          </li>
+          <li>
+            <h3 class="display-tight pillars__title">No analytics</h3>
+            <p>No telemetry or tracking libraries in the extension or on this site. Diagnostics stay on your computer.</p>
+          </li>
+        </ul>
+        <div class="sheet">
+          <p class="accent pillars__note">
+            Automatic blur covers the fields Keysor can detect; it can't know every secret on your screen.
+            Add a blur box in the editor for anything else, and review the steps before you share them.
           </p>
         </div>
       </section>
 
+      <!-- Left out -->
+      <section class="section" aria-labelledby="out-title">
+        <div class="sheet out__head">
+          <p class="marker"><span class="marker__num">§ 05</span> Left out on purpose</p>
+          <h2 id="out-title" class="accent out__lede">Some things Keysor will not do. Not switched off. Not built.</h2>
+        </div>
+        <ul class="out">
+          <li class="sheet out__row">
+            <span class="display out__item">Cloud storage</span>
+            <p class="accent out__note">There is nowhere to upload a recording to.</p>
+          </li>
+          <li class="sheet out__row">
+            <span class="display out__item">Accounts</span>
+            <p class="accent out__note">Free needs nothing. Pro is a license key.</p>
+          </li>
+          <li class="sheet out__row">
+            <span class="display out__item">Watermarks</span>
+            <p class="accent out__note">Not on the free tier either.</p>
+          </li>
+          <li class="sheet out__row">
+            <span class="display out__item">Tracking</span>
+            <p class="accent out__note">No telemetry in the extension or on this site.</p>
+          </li>
+          <li class="sheet out__row">
+            <span class="display out__item">AI-written steps</span>
+            <p class="accent out__note">Fixed templates. The same recording gives the same guide.</p>
+          </li>
+        </ul>
+      </section>
+
       <!-- Pricing -->
-      <section id="pricing" class="section" aria-labelledby="pricing-title">
-        <div class="wrap">
-          <header class="section__head">
-            <p class="section__kicker">Pricing</p>
-            <h2 id="pricing-title" class="section__title">Free to record. Pro for work.</h2>
-            <p class="section__lede">Free has no recording limits and no watermark. Pro adds capture and export options for commercial use.</p>
-          </header>
-          <div class="plans">
-            <section class="plan" aria-labelledby="plan-free">
-              <div class="plan__head">
-                <h3 id="plan-free" class="plan__name">Free</h3>
-                <p class="muted">For personal use</p>
-              </div>
-              <ul class="checks">
-                <li>Unlimited tab and screen recording</li>
-                <li>Auto-zoom, smooth cursor and the full editor</li>
-                <li>Backgrounds and aspect presets</li>
-                <li>720p and 1080p MP4, and GIF</li>
-                <li>Markdown guides, 3 exports a month</li>
-              </ul>
-              <a class="btn btn--secondary btn--lg btn--block" href="#get">Get Keysor free</a>
-            </section>
-            <section class="plan plan--pro" aria-labelledby="plan-pro">
-              <div class="plan__head">
-                <h3 id="plan-pro" class="plan__name">Pro</h3>
-                <p class="muted">Monthly, yearly or lifetime</p>
-              </div>
-              <ul class="checks">
-                <li>Everything in Free, licensed for commercial use</li>
-                <li>Mic narration and webcam</li>
-                <li>4K and 60 fps export</li>
-                <li>On-device captions and noise removal</li>
-                <li>Unlimited guide exports; HTML, PDF and Notion bundles</li>
-                <li>Redaction rules for your own sites</li>
-              </ul>
-              <a class="btn btn--primary btn--lg btn--block" href="/pricing.html">See Pro plans</a>
-            </section>
-          </div>
-          <p class="note muted">
+      <section id="pricing" class="section section--putty" aria-labelledby="pricing-title">
+        <div class="sheet section__intro">
+          <p class="marker"><span class="marker__num">§ 06</span> Pricing</p>
+          <h2 id="pricing-title" class="display section__title">Free to record.<br /><span class="indent">Pro for work.</span></h2>
+          <p class="accent section__lede">Free has no recording limits and no watermark. Pro adds capture and export options for commercial use.</p>
+        </div>
+        <div class="sheet plans">
+          <section class="plan" aria-labelledby="plan-free">
+            <div class="plan__head">
+              <h3 id="plan-free" class="display plan__name">Free</h3>
+              <p class="accent plan__for">For personal use</p>
+            </div>
+            <ul class="checks">
+              <li>Unlimited tab and screen recording</li>
+              <li>Auto-zoom, smooth cursor and the full editor</li>
+              <li>Backgrounds and aspect presets</li>
+              <li>720p and 1080p MP4, and GIF</li>
+              <li>Markdown guides, 3 exports a month</li>
+            </ul>
+            <a class="cta cta--ink cta--block" href="#get"><span class="cta__label">Get Keysor free</span><span class="cta__arrow" aria-hidden="true">↗</span></a>
+          </section>
+          <section class="plan plan--pro" aria-labelledby="plan-pro">
+            <div class="plan__head">
+              <h3 id="plan-pro" class="display plan__name">Pro</h3>
+              <p class="accent plan__for">Monthly, yearly or lifetime</p>
+            </div>
+            <ul class="checks">
+              <li>Everything in Free, licensed for commercial use</li>
+              <li>Mic narration and webcam</li>
+              <li>4K and 60 fps export</li>
+              <li>On-device captions and noise removal</li>
+              <li>Unlimited guide exports; HTML, PDF and Notion bundles</li>
+              <li>Redaction rules for your own sites</li>
+            </ul>
+            <a class="cta cta--signal cta--block" href="/pricing.html"><span class="cta__label">See Pro plans</span><span class="cta__arrow" aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+        <div class="sheet">
+          <p class="muted small plans__note">
             Payments are handled by Paddle, our reseller, which also handles sales tax and invoices.
             Some Pro features are still being built; the pricing page lists what's available today.
           </p>
@@ -469,72 +540,82 @@
       </section>
 
       <!-- FAQ -->
-      <section id="faq" class="section section--paper" aria-labelledby="faq-title">
-        <div class="wrap faq">
-          <header class="section__head">
-            <h2 id="faq-title" class="section__title">Questions</h2>
+      <section id="faq" class="section" aria-labelledby="faq-title">
+        <div class="sheet">
+          <header class="side-head side-head--sticky">
+            <p class="marker"><span class="marker__num">§ 07</span> FAQ</p>
+            <h2 id="faq-title" class="display-tight side-head__title">Questions.</h2>
           </header>
-          <div class="faq__list">
+          <div class="faq">
             <details>
               <summary>Which browsers does Keysor work in?</summary>
-              <p class="muted">Chrome, Edge and Brave on macOS and Windows. Firefox and Safari don't offer the capture APIs Keysor needs.</p>
+              <p>Chrome, Edge and Brave on macOS and Windows. Firefox and Safari don't offer the capture APIs Keysor needs.</p>
             </details>
             <details>
               <summary>Do I need an account?</summary>
-              <p class="muted">No. Free needs nothing. Pro uses a license key that you activate in the extension.</p>
+              <p>No. Free needs nothing. Pro uses a license key that you activate in the extension.</p>
             </details>
             <details>
               <summary>Is anything uploaded?</summary>
-              <p class="muted">No. Videos, action logs, screenshots and guides are stored in your browser's local storage and exported to files on your computer. If you buy Pro, the extension checks your license key with our server; that request carries no recording data.</p>
+              <p>No. Videos, action logs, screenshots and guides are stored in your browser's local storage and exported to files on your computer. If you buy Pro, the extension checks your license key with our server; that request carries no recording data.</p>
             </details>
             <details>
               <summary>Does it use AI to write the steps?</summary>
-              <p class="muted">No. Steps are built from the labels of the elements you used, with fixed templates, so the same recording always produces the same guide. Pro captions will run a speech model on your computer.</p>
+              <p>No. Steps are built from the labels of the elements you used, with fixed templates, so the same recording always produces the same guide. Pro captions will run a speech model on your computer.</p>
             </details>
             <details>
               <summary>What happens if the browser crashes while I record?</summary>
-              <p class="muted">Keysor writes the recording to disk every second as it records. After a crash or a forced quit, it offers to recover what was captured.</p>
+              <p>Keysor writes the recording to disk every second as it records. After a crash or a forced quit, it offers to recover what was captured.</p>
             </details>
             <details>
               <summary>Is there a desktop app?</summary>
-              <p class="muted">Not yet. macOS and Windows apps are planned after the extension; they will use the same editor and the same license.</p>
+              <p>Not yet. macOS and Windows apps are planned after the extension; they will use the same editor and the same license.</p>
             </details>
           </div>
         </div>
       </section>
 
       <!-- Get -->
-      <section id="get" class="section get" aria-labelledby="get-title">
-        <div class="wrap get__inner">
-          <h2 id="get-title" class="section__title">Get Keysor</h2>
-          <p class="section__lede">
-            Keysor is in final testing. It will be free on the Chrome Web Store and Microsoft Edge
-            Add-ons. Brave installs it from the Chrome Web Store.
-          </p>
-          <p class="get__status">
-            <span class="status-dot" aria-hidden="true"></span>
-            Store listings go live at launch
-          </p>
+      <section id="get" class="section section--signal get" aria-labelledby="get-title">
+        <div class="sheet">
+          <p class="marker"><span class="marker__num">§ 08</span> Get Keysor</p>
+          <h2 id="get-title" class="display get__title">Record once.<br /><span class="indent">Ship both.</span></h2>
+          <div class="get__body">
+            <p class="accent get__lede">
+              Keysor is in final testing. It will be free on the Chrome Web Store and Microsoft Edge
+              Add-ons. Brave installs it from the Chrome Web Store.
+            </p>
+            <p class="get__status"><span class="status-dot" aria-hidden="true"></span>Store listings go live at launch</p>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="wrap site-footer__inner">
-        <div class="brand">
-          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <rect x="1" y="1" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5" />
-            <path d="M7.25 6.25L13.75 10.5L10.35 11.45L9.15 14.75L7.25 6.25Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
-          </svg>
-          <span class="brand__name">Keysor</span>
-          <span class="muted">© 2026</span>
-        </div>
-        <nav class="site-footer__nav" aria-label="Footer">
+      <div class="sheet site-footer__top">
+        <p class="accent site-footer__tag">A local-first browser recorder. One recording, a video and a guide.</p>
+        <nav class="site-footer__col" aria-label="On this page">
+          <p class="site-footer__head">On this page</p>
+          <a href="#how">How it works</a>
+          <a href="#video">Video</a>
+          <a href="#guide">Guide</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <nav class="site-footer__col" aria-label="Footer">
+          <p class="site-footer__head">Keysor</p>
           <a href="/pricing.html">Pricing</a>
           <a href="/license.html">Your license</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>
+          <a href="#main">Back to top ↑</a>
         </nav>
+      </div>
+      <p class="display site-footer__mark" aria-hidden="true">Keysor</p>
+      <div class="sheet site-footer__base">
+        <p>© 2026 Keysor</p>
+        <p class="hide-sm">Everything runs on your computer.</p>
+        <p class="site-footer__end">Recordings uploaded to date: <span class="signal">0</span></p>
       </div>
     </footer>
   </body>

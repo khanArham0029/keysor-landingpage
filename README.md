@@ -18,9 +18,9 @@ Then open http://localhost:8080.
 | --- | --- |
 | `index.html` | The page, including the interactive editor preview in the hero |
 | `assets/css/tokens.css` | Design tokens copied from the app repo (`packages/ui/src/tokens-base.css`, which implements `DESIGN.md`) |
-| `assets/css/site.css` | Page layout and the marketing type scale (`--lp-*`, `.lp-*`), the only values `DESIGN.md` doesn't define. The `ks-*` type classes are sized for the editor, so they are used only inside the hero preview |
+| `assets/css/site.css` | The page's visual language, shared with Cortexa's site: 12-column sheet, hairline rules, Bricolage Grotesque display type, Instrument Serif italic accents, one signal colour. Every label is at least 15px and in sentence case. The `ks-*` type classes are sized for the editor, so they are used only inside the hero preview |
 | `assets/css/demo.css`, `assets/js/demo.js` | The hero preview: layout switch, step selection, auto-zoom and blur toggles |
-| `assets/fonts/` | Instrument Sans and JetBrains Mono, self-hosted (OFL-1.1, latin subset) |
+| `assets/fonts/` | Instrument Sans, JetBrains Mono, Bricolage Grotesque and Instrument Serif, self-hosted (OFL-1.1, latin subset) |
 | `vercel.json` | Vercel config: static site, strict CSP, HSTS |
 | `og.png`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `404.html` | Sharing and SEO |
 
@@ -28,7 +28,7 @@ Then open http://localhost:8080.
 
 - Change `DESIGN.md` first, then both copies of the tokens.
 - Flat surfaces and 1px hairlines; no shadows, gradients or glass in the page chrome.
-- Safety Orange only for the playhead, status dots and click ripples. Blueprint Cobalt only for typing focus brackets, click rings and zoom block bars.
+- In the product preview, Safety Orange only for the playhead, status dots and click ripples, and Blueprint Cobalt only for typing focus brackets, click rings and zoom block bars. The marketing page around it also uses Safety Orange as its signal colour (ticker band, accent words, the closing section), matching Cortexa's site.
 - Fonts and assets are self-hosted. No analytics or tracking scripts.
 - Copy is direct and technical. Only describe features that exist or are listed in the pricing tiers.
 
