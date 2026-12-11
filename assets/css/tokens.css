@@ -1,0 +1,121 @@
+/*
+ * Keysor design tokens, copied from the app repo (packages/ui/src/tokens-base.css, which
+ * implements DESIGN.md). Keep in sync: change DESIGN.md first, then both copies.
+ */
+:root,
+:host {
+  /* Colors */
+  --ks-desk-surface: #f4f3ef;
+  --ks-on-desk-surface: #141413;
+  --ks-paper-surface: #ffffff;
+  --ks-on-paper-surface: #141413;
+  --ks-putty-surface: #eae8e1;
+  --ks-on-putty-surface: #141413;
+  --ks-waveform-bar: #d5d2c8;
+  --ks-ink-primary: #141413;
+  --ks-on-ink-primary: #ffffff;
+  --ks-ink-secondary: #5c5b57;
+  --ks-hairline: #dcd9d0;
+  --ks-hairline-subtle: #eae8e1;
+  --ks-safety-orange: #e84c22; /* playhead needle, status dot, click ripple — sparingly */
+  --ks-on-safety-orange: #141413;
+  --ks-blueprint-cobalt: #1f6feb; /* cursor click rings, typing focus brackets, zoom block bars */
+  --ks-on-blueprint-cobalt: #ffffff;
+
+  /* Borders: flat surfaces separated by hairlines; no drop shadows, glass or blur. */
+  --ks-border: 1px solid var(--ks-hairline);
+  --ks-border-subtle: 1px solid var(--ks-hairline-subtle);
+
+  /* Interactive states (DESIGN.md → Elevation & Depth) */
+  --ks-focus-ring: 2px solid var(--ks-ink-primary);
+  --ks-focus-offset: 2px;
+  --ks-disabled-opacity: 0.4;
+
+  /* Typography */
+  --ks-font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --ks-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing */
+  --ks-gutter-xs: 4px;
+  --ks-gutter-sm: 8px;
+  --ks-gutter-md: 12px;
+  --ks-gutter-lg: 16px;
+  --ks-gutter-xl: 24px;
+  --ks-section: 32px;
+  --ks-page-margin: 16px;
+
+  /* Shapes */
+  --ks-radius-sm: 4px; /* keycap badges, step index squares */
+  --ks-radius: 6px; /* buttons, cropped screenshots */
+  --ks-radius-md: 8px;
+  --ks-radius-lg: 10px; /* 16:9 viewport frame */
+  --ks-radius-full: 9999px; /* transport and status pills */
+
+  /* Motion: crisp and mechanical, no decorative loops */
+  --ks-motion-state-change: 100ms ease-out;
+  --ks-motion-surface-enter: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --ks-motion-surface-exit: 120ms cubic-bezier(0.3, 0, 1, 1);
+
+  /* Editor layout (DESIGN.md → Layout & Spacing) */
+  --ks-header-height: 52px;
+  --ks-timeline-height: 156px;
+  --ks-split-primary: 56%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :host {
+    --ks-motion-state-change: 0ms linear;
+    --ks-motion-surface-enter: 0ms linear;
+    --ks-motion-surface-exit: 0ms linear;
+  }
+}
+
+/* Type scale (DESIGN.md → Typography) */
+.ks-display {
+  font: 600 48px/56px var(--ks-font-sans);
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.ks-headline-lg {
+  font: 600 20px/28px var(--ks-font-sans);
+  letter-spacing: -0.5px;
+}
+.ks-headline-md {
+  font: 600 15px/22px var(--ks-font-sans);
+  letter-spacing: -0.35px;
+}
+.ks-title-sm {
+  font: 600 14px/20px var(--ks-font-sans);
+  letter-spacing: -0.25px;
+}
+.ks-body-md {
+  font: 400 13px/20px var(--ks-font-sans);
+  letter-spacing: 0;
+}
+.ks-body-sm {
+  font: 400 12px/18px var(--ks-font-sans);
+  letter-spacing: 0;
+}
+.ks-label-lg {
+  font: 500 13px/18px var(--ks-font-sans);
+  letter-spacing: -0.1px;
+}
+.ks-label-md {
+  font: 500 12px/16px var(--ks-font-sans);
+  letter-spacing: 0;
+}
+.ks-label-sm {
+  font: 500 11px/14px var(--ks-font-sans);
+  letter-spacing: 0.2px;
+}
+.ks-mono-md {
+  font: 500 12px/16px var(--ks-font-mono);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.ks-mono-sm {
+  font: 500 11px/14px var(--ks-font-mono);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
