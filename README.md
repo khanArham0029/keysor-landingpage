@@ -18,7 +18,7 @@ Then open http://localhost:8080.
 | --- | --- |
 | `index.html` | The page, including the interactive editor preview in the hero |
 | `assets/css/tokens.css` | Design tokens copied from the app repo (`packages/ui/src/tokens-base.css`, which implements `DESIGN.md`) |
-| `assets/css/site.css` | Page layout and the marketing type sizes (`--lp-*`), the only values `DESIGN.md` doesn't define |
+| `assets/css/site.css` | Page layout and the marketing type scale (`--lp-*`, `.lp-*`), the only values `DESIGN.md` doesn't define. The `ks-*` type classes are sized for the editor, so they are used only inside the hero preview |
 | `assets/css/demo.css`, `assets/js/demo.js` | The hero preview: layout switch, step selection, auto-zoom and blur toggles |
 | `assets/fonts/` | Instrument Sans and JetBrains Mono, self-hosted (OFL-1.1, latin subset) |
 | `vercel.json` | Vercel config: static site, strict CSP, HSTS |
