@@ -21,7 +21,7 @@ Then open http://localhost:8080.
 | `assets/css/site.css` | Page layout and the marketing type sizes (`--lp-*`), the only values `DESIGN.md` doesn't define |
 | `assets/css/demo.css`, `assets/js/demo.js` | The hero preview: layout switch, step selection, auto-zoom and blur toggles |
 | `assets/fonts/` | Instrument Sans and JetBrains Mono, self-hosted (OFL-1.1, latin subset) |
-| `_headers` | Cloudflare Pages headers: strict CSP, HSTS |
+| `vercel.json` | Vercel config: static site, strict CSP, HSTS |
 | `og.png`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `404.html` | Sharing and SEO |
 
 ## Rules (from the app repo's DESIGN.md and CLAUDE.md)
@@ -34,6 +34,6 @@ Then open http://localhost:8080.
 
 ## Deploy
 
-Cloudflare Pages: connect this repo, no build command, output directory `/`.
+Vercel: the project is linked to this repo; every push deploys. `vercel.json` sets no framework and no build step.
 
 The page links to `/pricing.html`, `/license.html`, `/privacy.html` and `/terms.html`, which come from the app repo's `apps/web` site. Both need to be served on keysorai.com (for example, deploy `apps/web` with its pricing page as `pricing.html` alongside this page).
