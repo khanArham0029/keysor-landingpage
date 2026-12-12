@@ -713,3 +713,150 @@ b {
   color: var(--ks-ink-primary);
   text-decoration: underline;
 }
+
+.site-nav a[aria-current='page'] {
+  color: var(--ks-ink-primary);
+}
+
+.section__head--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section__head--center .section__lede {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Pricing page */
+.pricing-hero {
+  padding-top: 80px;
+}
+
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ks-gutter-lg);
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ks-gutter-md);
+  padding: var(--ks-gutter-xl);
+  border: var(--ks-border);
+  border-radius: var(--ks-radius-lg);
+  background: var(--ks-paper-surface);
+}
+
+.tier h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ks-gutter-sm);
+  flex-wrap: wrap;
+}
+
+.tier--best {
+  border-color: var(--ks-ink-primary);
+}
+
+.tier__price {
+  margin-top: var(--ks-gutter-sm);
+}
+
+.tier__amount {
+  font: 600 40px/48px var(--ks-font-sans);
+  letter-spacing: -1px;
+}
+
+.tier__note {
+  flex: 1;
+}
+
+.checkout-note {
+  max-width: 720px;
+  margin: var(--ks-section) auto 0;
+  text-align: center;
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: var(--ks-border);
+  border-radius: var(--ks-radius-sm);
+  background: var(--ks-putty-surface);
+  color: var(--ks-ink-secondary);
+  font-size: 10px;
+  line-height: 14px;
+  vertical-align: 2px;
+}
+
+.compare {
+  border: var(--ks-border);
+  border-radius: var(--ks-radius-lg);
+  background: var(--ks-desk-surface);
+  overflow: hidden;
+}
+
+.compare__row {
+  display: grid;
+  grid-template-columns: 1fr 120px 120px;
+  align-items: center;
+  gap: var(--ks-gutter-lg);
+  padding: var(--ks-gutter-md) var(--ks-gutter-xl);
+}
+
+.compare__row + .compare__row {
+  border-top: var(--ks-border);
+}
+
+.compare__row--head {
+  background: var(--ks-putty-surface);
+}
+
+.compare__row > :not(:first-child) {
+  text-align: center;
+}
+
+.yes {
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .tiers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .tiers {
+    grid-template-columns: 1fr;
+  }
+  .compare__row {
+    grid-template-columns: 1fr 64px 72px;
+    gap: var(--ks-gutter-sm);
+    padding: var(--ks-gutter-md);
+  }
+}
+
+/* Legal documents */
+.doc__inner {
+  max-width: 720px;
+}
+
+.doc h1 {
+  margin: var(--ks-gutter-md) 0 var(--ks-section);
+}
+
+.doc h2 {
+  margin: var(--ks-section) 0 var(--ks-gutter-sm);
+}
+
+.doc p {
+  margin-bottom: var(--ks-gutter-md);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ks-ink-primary);
+}

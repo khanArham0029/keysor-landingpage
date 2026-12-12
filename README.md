@@ -22,6 +22,7 @@ Then open http://localhost:8080.
 | `assets/css/demo.css`, `assets/js/demo.js` | The hero preview: layout switch, step selection, auto-zoom and blur toggles |
 | `assets/fonts/` | Instrument Sans and JetBrains Mono, self-hosted (OFL-1.1, latin subset) |
 | `vercel.json` | Vercel config: static site, strict CSP, HSTS |
+| `pricing.html`, `terms.html`, `privacy.html`, `refunds.html` | Pricing and legal pages (Paddle website review). Served without `.html` (`cleanUrls`) |
 | `og.png`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `404.html` | Sharing and SEO |
 
 ## Rules (from the app repo's DESIGN.md and CLAUDE.md)
@@ -36,4 +37,4 @@ Then open http://localhost:8080.
 
 Vercel: the project is linked to this repo; every push deploys. `vercel.json` sets no framework and no build step.
 
-The page links to `/pricing.html`, `/license.html`, `/privacy.html` and `/terms.html`, which come from the app repo's `apps/web` site. Both need to be served on keysorai.com (for example, deploy `apps/web` with its pricing page as `pricing.html` alongside this page).
+Checkout is not wired yet: the buy buttons on `/pricing` explain that checkout opens at launch. The Paddle checkout and license pages live in the app repo (`apps/web`); when they go live, either serve them on this domain or move the Paddle.js checkout onto `/pricing` here. Prices on the site must match the Paddle catalog ($5/month, $36/year, $49 lifetime).
